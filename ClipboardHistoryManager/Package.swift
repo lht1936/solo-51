@@ -1,4 +1,4 @@
-// swift-tools-version: 5.9
+// swift-tools-version:5.9
 import PackageDescription
 
 let package = Package(
@@ -9,7 +9,7 @@ let package = Package(
     targets: [
         .executableTarget(
             name: "ClipboardHistoryManager",
-            path: "ClipboardHistoryManager"
+            path: "Sources/ClipboardHistoryManager"
         )
     ]
 )

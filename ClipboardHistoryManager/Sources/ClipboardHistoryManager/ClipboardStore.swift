@@ -1,9 +1,9 @@
 import AppKit
 
-class ClipboardStore: ObservableObject {
-    static let shared = ClipboardStore()
+public class ClipboardStore: ObservableObject {
+    public static let shared = ClipboardStore()
     
-    @Published var items: [ClipboardItem] = []
+    @Published public var items: [ClipboardItem] = []
     private let maxItems = 200
     private let pasteboard = NSPasteboard.general
     private var lastChangeCount: Int = 0
@@ -14,14 +14,14 @@ class ClipboardStore: ObservableObject {
         startMonitoring()
     }
     
-    func startMonitoring() {
+    public func startMonitoring() {
         lastChangeCount = pasteboard.changeCount
         timer = Timer.scheduledTimer(withTimeInterval: 0.5, repeats: true) { [weak self] _ in
             self?.checkPasteboard()
         }
     }
     
-    func stopMonitoring() {
+    public func stopMonitoring() {
         timer?.invalidate()
         timer = nil
     }
@@ -76,24 +76,24 @@ class ClipboardStore: ObservableObject {
         saveItems()
     }
     
-    func pinItem(_ item: ClipboardItem) {
+    public func pinItem(_ item: ClipboardItem) {
         if let index = items.firstIndex(where: { $0.id == item.id }) {
             items[index].isPinned.toggle()
             saveItems()
         }
     }
     
-    func deleteItem(_ item: ClipboardItem) {
+    public func deleteItem(_ item: ClipboardItem) {
         items.removeAll { $0.id == item.id }
         saveItems()
     }
     
-    func clearAll() {
+    public func clearAll() {
         items.removeAll { !$0.isPinned }
         saveItems()
     }
     
-    func copyToPasteboard(_ item: ClipboardItem) {
+    public func copyToPasteboard(_ item: ClipboardItem) {
         pasteboard.clearContents()
         
         if let imageData = item.imageData {
@@ -105,12 +105,12 @@ class ClipboardStore: ObservableObject {
         }
     }
     
-    func searchItems(query: String) -> [ClipboardItem] {
+    public func searchItems(query: String) -> [ClipboardItem] {
         guard !query.isEmpty else { return items }
         return items.filter { $0.content.lowercased().contains(query.lowercased()) }
     }
     
-    func filterByType(_ type: ClipboardType?) -> [ClipboardItem] {
+    public func filterByType(_ type: ClipboardType?) -> [ClipboardItem] {
         guard let type = type else { return items }
         return items.filter { $0.type == type }
     }

@@ -1,7 +1,7 @@
 import Foundation
 
-class ContentClassifier {
-    static let shared = ContentClassifier()
+public class ContentClassifier {
+    public static let shared = ContentClassifier()
     
     private let linkRegex = try! NSRegularExpression(pattern: #"^(https?://|www\.)[^\s/$.?#].[^\s]*$"#, options: .caseInsensitive)
     private let emailRegex = try! NSRegularExpression(pattern: #"^[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}$"#, options: .caseInsensitive)
@@ -10,7 +10,7 @@ class ContentClassifier {
     private let codeKeywords = ["func ", "class ", "struct ", "import ", "var ", "let ", "if ", "for ", "while ", "return ", "def ", "function ", "const ", "=>", "{", "}", ";"]
     private let codeFileExtensions = [".swift", ".py", ".js", ".ts", ".java", ".cpp", ".c", ".h", ".rb", ".go", ".rs", ".php"]
     
-    func classify(content: String) -> ClipboardType {
+    public func classify(content: String) -> ClipboardType {
         let trimmed = content.trimmingCharacters(in: .whitespacesAndNewlines)
         
         if isLink(trimmed) {

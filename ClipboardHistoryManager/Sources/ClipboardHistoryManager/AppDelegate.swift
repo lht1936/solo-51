@@ -1,12 +1,12 @@
 import AppKit
 import SwiftUI
 
-class AppDelegate: NSObject, NSApplicationDelegate {
-    var statusItem: NSStatusItem!
-    var popover: NSPopover!
-    var settingsWindow: NSWindow?
+public class AppDelegate: NSObject, NSApplicationDelegate {
+    public var statusItem: NSStatusItem!
+    public var popover: NSPopover!
+    public var settingsWindow: NSWindow?
     
-    func applicationDidFinishLaunching(_ notification: Notification) {
+    public func applicationDidFinishLaunching(_ notification: Notification) {
         NSApp.setActivationPolicy(.accessory)
         
         statusItem = NSStatusBar.system.statusItem(withLength: NSStatusItem.variableLength)
@@ -28,7 +28,7 @@ class AppDelegate: NSObject, NSApplicationDelegate {
         }
     }
     
-    @objc func togglePopover(_ sender: AnyObject?) {
+    @objc public func togglePopover(_ sender: AnyObject?) {
         if popover.isShown {
             popover.performClose(sender)
         } else {
@@ -39,7 +39,7 @@ class AppDelegate: NSObject, NSApplicationDelegate {
         }
     }
     
-    func openSettings() {
+    public func openSettings() {
         if settingsWindow == nil {
             settingsWindow = NSWindow(
                 contentRect: NSRect(x: 0, y: 0, width: 500, height: 400),

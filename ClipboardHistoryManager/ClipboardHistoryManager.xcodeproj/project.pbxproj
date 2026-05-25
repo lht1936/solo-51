@@ -51,14 +51,14 @@
 		310000000000000000000032 /* Sources */ = {
 			isa = PBXGroup;
 			children = (
-				310000000000000000000011 /* main.swift */,
-				310000000000000000000012 /* AppDelegate.swift */,
 				310000000000000000000013 /* ClipboardItem.swift */,
-				310000000000000000000014 /* ClipboardStore.swift */,
 				310000000000000000000015 /* ContentClassifier.swift */,
 				310000000000000000000016 /* SensitiveWordFilter.swift */,
+				310000000000000000000014 /* ClipboardStore.swift */,
+				310000000000000000000012 /* AppDelegate.swift */,
 				310000000000000000000017 /* ContentView.swift */,
 				310000000000000000000018 /* SettingsView.swift */,
+				310000000000000000000011 /* main.swift */,
 			);
 			path = Sources/ClipboardHistoryManager;
 			sourceTree = "<group>";
@@ -139,13 +139,13 @@
 			isa = PBXSourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				310000000000000000000003 /* ClipboardItem.swift in Sources */,
+				310000000000000000000005 /* ContentClassifier.swift in Sources */,
+				310000000000000000000006 /* SensitiveWordFilter.swift in Sources */,
+				310000000000000000000004 /* ClipboardStore.swift in Sources */,
 				310000000000000000000002 /* AppDelegate.swift in Sources */,
-				3100000000000000000000003 /* ClipboardItem.swift in Sources */,
-				3100000000000000000000004 /* ClipboardStore.swift in Sources */,
-				3100000000000000000000005 /* ContentClassifier.swift in Sources */,
-				3100000000000000000000006 /* SensitiveWordFilter.swift in Sources */,
 				310000000000000000000007 /* ContentView.swift in Sources */,
-				3100000000000000000000008 /* SettingsView.swift in Sources */,
+				310000000000000000000008 /* SettingsView.swift in Sources */,
 				310000000000000000000001 /* main.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
